@@ -4,6 +4,8 @@ Two runs of the same agent gave different results. Where did they split?
 
 agent-trace-diff takes two run traces, lines the steps up, and tells you the first step that differs and exactly what changed inside it: which field, what it was, what it is now. Steps that only one run has are shown with their contents, so an extra retry or a skipped check is easy to spot.
 
+**Live demo:** https://agent-trace-diff-docs.vercel.app (a sample report on made-up traces)
+
 Python, standard library only. Nothing is installed.
 
 ## Use it
