@@ -1,0 +1,86 @@
+[
+  {
+    "type": "tool",
+    "name": "fetch_lead",
+    "input": {
+      "lead_id": 4182
+    },
+    "output": {
+      "company": "Harbor Dental",
+      "employees": 14,
+      "source": "web form"
+    },
+    "latency_ms": 131
+  },
+  {
+    "type": "model",
+    "name": "classify_lead",
+    "input": {
+      "prompt_version": "v3"
+    },
+    "output": {
+      "label": "warm",
+      "score": 0.64
+    },
+    "latency_ms": 588
+  },
+  {
+    "type": "tool",
+    "name": "enrich_company",
+    "input": {
+      "domain": "harbordental.example"
+    },
+    "output": {
+      "industry": "healthcare",
+      "size": "11-50"
+    },
+    "latency_ms": 219
+  },
+  {
+    "type": "tool",
+    "name": "crm_create",
+    "input": {
+      "email": "owner@harbordental.example",
+      "stage": "new"
+    },
+    "output": {
+      "error": "timeout"
+    },
+    "latency_ms": 3000
+  },
+  {
+    "type": "tool",
+    "name": "crm_create",
+    "input": {
+      "email": "owner@harbordental.example",
+      "stage": "new"
+    },
+    "output": {
+      "id": 9031
+    },
+    "latency_ms": 160
+  },
+  {
+    "type": "model",
+    "name": "draft_email",
+    "input": {
+      "tone": "formal"
+    },
+    "output": {
+      "subject": "Scheduling support for Harbor Dental",
+      "words": 112
+    },
+    "latency_ms": 1210
+  },
+  {
+    "type": "tool",
+    "name": "send_email",
+    "input": {
+      "to": "owner@harbordental.example"
+    },
+    "output": {
+      "status": "queued"
+    },
+    "latency_ms": 80
+  }
+]

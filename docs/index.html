@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>agent-trace-diff: run_a.json vs run_b.json</title><style>
+:root{--bg:#fbfbf9;--fg:#1d1f23;--muted:#666b73;--line:#d9dbd6;--same:#eef0ec;--chg:#fff2cc;--a:#fde0df;--b:#dcf0e0;--accent:#1f5fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e9ec;--muted:#9aa0a8;--line:#2d3138;--same:#1c1f24;--chg:#3b3315;--a:#3d1f21;--b:#1b3322;--accent:#7aa7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;
+padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}
+.callout{border-left:4px solid var(--accent);background:var(--same);padding:10px 14px;margin:0 0 16px;border-radius:4px}
+.row{border:1px solid var(--line);border-radius:6px;margin:0 0 8px;padding:8px 12px;background:var(--same)}
+.row.changed{background:var(--chg)}.row.only_a{background:var(--a)}.row.only_b{background:var(--b)}
+.head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.where{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--muted);min-width:5.5em}
+.name{font-weight:600;overflow-wrap:anywhere}
+.tag{margin-left:auto;font-size:.8rem;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.changes{margin:6px 0 0;padding:0;list-style:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.changes li{overflow-wrap:anywhere;padding:2px 0}
+.changes b{font-weight:600}
+</style></head><body><main><h1>agent-trace-diff</h1><p class="sub">A: run_a.json (7 steps) &nbsp;&middot;&nbsp; B: run_b.json (7 steps)</p><p class="sub">Demo report. Both runs are made-up example traces of a lead-qualification agent.</p><p class="callout">First difference: CHANGED, step A2/B2 (model:classify_lead)<br>4 same, 2 changed, 1 only in A, 1 only in B</p><div class="row same"><div class="head"><span class="where">A1/B1</span><span class="name">tool:fetch_lead</span><span class="tag">same</span></div></div><div class="row changed"><div class="head"><span class="where">A2/B2</span><span class="name">model:classify_lead</span><span class="tag">CHANGED</span></div><ul class="changes"><li>output.label: &quot;hot&quot; -&gt; &quot;warm&quot;</li><li>output.score: 0.91 -&gt; 0.64</li></ul></div><div class="row only_a"><div class="head"><span class="where">A3/--</span><span class="name">tool:check_blocklist</span><span class="tag">only in A</span></div><ul class="changes"><li>input: {&quot;email&quot;: &quot;owner@harbordental.example&quot;}</li><li>output: {&quot;blocked&quot;: false}</li></ul></div><div class="row same"><div class="head"><span class="where">A4/B3</span><span class="name">tool:enrich_company</span><span class="tag">same</span></div></div><div class="row only_b"><div class="head"><span class="where">--/B4</span><span class="name">tool:crm_create</span><span class="tag">only in B</span></div><ul class="changes"><li>input: {&quot;email&quot;: &quot;owner@harbordental.example&quot;, &quot;stage&quot;: &quot;new&quot;}</li><li>output: {&quot;error&quot;: &quot;timeout&quot;}</li></ul></div><div class="row same"><div class="head"><span class="where">A5/B5</span><span class="name">tool:crm_create</span><span class="tag">same</span></div></div><div class="row changed"><div class="head"><span class="where">A6/B6</span><span class="name">model:draft_email</span><span class="tag">CHANGED</span></div><ul class="changes"><li>input.tone: &quot;friendly&quot; -&gt; &quot;formal&quot;</li><li>output.subject: &quot;Quick question about scheduling&quot; -&gt; &quot;Scheduling support for Harbor Dental&quot;</li><li>output.words: 84 -&gt; 112</li></ul></div><div class="row same"><div class="head"><span class="where">A7/B7</span><span class="name">tool:send_email</span><span class="tag">same</span></div></div></main></body></html>
