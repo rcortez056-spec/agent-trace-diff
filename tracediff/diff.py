@@ -74,7 +74,7 @@ def _opcodes(keys_a, keys_b):
 
 def _pair_row(trace_a, trace_b, index_a, index_b, ignore):
     step_a, step_b = trace_a[index_a], trace_b[index_b]
-    changes = diff_values(_body(step_a, ignore), _body(step_b, ignore))
+    changes = diff_values(_body(step_a, ignore), _body(step_b, ignore), ignore=ignore)
     return {
         "status": CHANGED if changes else SAME,
         "label": step_label(step_a),

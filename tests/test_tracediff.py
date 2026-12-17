@@ -142,6 +142,18 @@ class AlignmentTests(unittest.TestCase):
         result = diff_traces([step("x", type="tool")], [step("x", type="model")])
         self.assertEqual([r["status"] for r in result["rows"]], [ONLY_A, ONLY_B])
 
+    def test_ignored_nested_field_is_not_reported_in_a_paired_step(self):
+        # Regression: the ignore set was not passed to the per-step diff, so a
+        # nested ignored field that changed still showed the step as CHANGED.
+        a = [{"name": "a", "out": {"x": 1, "latency_ms": 5}}]
+        b = [{"name": "a", "out": {"x": 1, "latency_ms": 99}}]
+        result = diff_traces(a, b, ignore=["latency_ms"])
+        self.assertTrue(result["identical"])
+        self.assertEqual(result["rows"][0]["changes"], [])
+        c = [{"name": "a", "out": {"x": 2, "latency_ms": 99}}]
+        changed = diff_traces(a, c, ignore=["latency_ms"])
+        self.assertEqual([x["path"] for x in changed["rows"][0]["changes"]], ["out.x"])
+
     def test_ignore_whole_field(self):
         a = [step("a", latency_ms=1, output=1)]
         b = [step("a", latency_ms=500, output=1)]
