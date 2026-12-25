@@ -1,0 +1,8 @@
+[
+  {"type": "tool", "name": "fetch_lead", "input": {"lead_id": 4182}, "output": {"company": "Harbor Dental", "employees": 14, "source": "web form"}, "latency_ms": 118},
+  {"type": "model", "name": "classify_lead", "input": {"prompt_version": "v3"}, "output": {"label": "hot", "score": 0.91}, "latency_ms": 642},
+  {"type": "tool", "name": "enrich_company", "input": {"domain": "harbordental.example"}, "output": {"industry": "healthcare", "size": "11-50"}, "latency_ms": 204},
+  {"type": "tool", "name": "crm_create", "input": {"email": "owner@harbordental.example", "stage": "new"}, "output": {"id": 9031}, "latency_ms": 151},
+  {"type": "model", "name": "draft_email", "input": {"tone": "friendly"}, "output": {"subject": "Quick question about scheduling", "words": 84}, "latency_ms": 905},
+  {"type": "tool", "name": "send_email", "input": {"to": "owner@harbordental.example"}, "output": {"status": "queued"}, "latency_ms": 77}
+]

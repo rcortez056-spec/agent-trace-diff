@@ -21,3 +21,9 @@ jobs:
         run: python -m unittest discover -s tests -t .
       - name: Run the tool on this repo
         run: python -m tracediff examples/run_a.json examples/run_a.json
+      - name: Compare the example folder (expects differences, exit code 1)
+        run: |
+          code=0; python -m tracediff examples/run_a.json examples/runs --ignore latency_ms --tolerance 0.01 || code=$?
+          test "$code" -eq 1
+      - name: Check that the tests catch deliberate breaks
+        run: python scripts/mutation_check.py
